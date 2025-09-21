@@ -89,14 +89,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Create new contribution
   app.post("/api/contributions", async (req, res) => {
     try {
-      // Validate contribution data
-      const contributionData = insertContributionSchema.parse(req.body);
-      
       // Validate contributor data
       const contributorData = insertContributorSchema.parse({
         name: req.body.name,
         phoneNumber: req.body.phoneNumber,
         address: req.body.address,
+      });
+      
+      // Validate contribution data (only amount is needed)
+      const contributionData = insertContributionSchema.parse({
+        amount: req.body.amount,
       });
 
       // Check if contributor exists by phone number

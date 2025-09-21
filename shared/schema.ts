@@ -49,6 +49,7 @@ export const insertContributorSchema = createInsertSchema(contributors).omit({
 
 export const insertContributionSchema = createInsertSchema(contributions).omit({
   id: true,
+  contributorId: true,
   billNumber: true,
   date: true,
   year: true,
